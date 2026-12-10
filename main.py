@@ -1,8 +1,12 @@
 import streamlit as st
 from prediction_helper import predict
 
-# Define the page layout
-st.title('Health Insurance Cost Predictor')
+# Presentation branding for the interview demo
+app_title = 'Health Insurance Premium Predictor'
+presenter = 'Presented by Jash'
+st.set_page_config(page_title=f'{app_title} | {presenter}')
+st.title(app_title)
+st.write('Estimate a health insurance premium using your profile and insurance plan details.')
 
 categorical_options = {
     'Gender': ['Male', 'Female'],
@@ -74,3 +78,5 @@ input_dict = {
 if st.button('Predict'):
     prediction = predict(input_dict)
     st.success(f'Predicted Health Insurance Cost: {prediction}')
+
+st.caption(presenter)
